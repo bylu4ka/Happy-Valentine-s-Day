@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="uk">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./src/assets/image/love.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>FOR YOU</title>
+    <link rel="stylesheet" href="./src/styles/main.css" />
+    <script type="module" defer src="./src/js/main.js"></script>
+  </head>
+  <body>
+    <div class="main">
+      <h1 class="main__message">
+        Сьогодні свято, не забудь привітати другу половинку, хоча б текстом💖
+      </h1>
+      <div class="compliment">
+        <p class="compliment__text"></p>
+        <button class="compliment__btn">Натисни</button>
+      </div>
+      <div class="buttons">
+        <a href="https://flowers.ua/" class="buttons__flowers"
+          >Квіти тут *тиць*</a
+        >
+        <button class="buttons__advice">
+          Натисни, щоб дізнатись, що можна сказати
+        </button>
+      </div>
+      <div class="phrases"></div>
+    </div>
+  </body>
+
+  <script
+    async
+    src="https://www.googletagmanager.com/gtag/js?id=G-ABC123XYZ"
+  ></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+    gtag("js", new Date());
+
+    gtag("config", "G-ABC123XYZ");
+  </script>
+</html>

@@ -1,0 +1,27 @@
+.hearts-wrapper {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 99;
+}
+
+.heart {
+  position: absolute;
+  font-size: 20px;
+  animation: heartFloat 4s linear forwards;
+}
+
+@keyframes heartFloat {
+  from {
+    transform: translateY(0);
+    opacity: 1;
+  }
+  to {
+    transform: translateY(-120vh);
+    opacity: 0;
+  }
+}
+.heart {
+  font-size: clamp(14px, 3vw, 20px);
+}

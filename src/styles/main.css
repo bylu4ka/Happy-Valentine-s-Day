@@ -1,0 +1,196 @@
+@import "./reset.css";
+@import "./base.css";
+@import "./variables.css";
+@import "./layout.css";
+@import "./animation.css";
+@import "./hearts.css";
+
+.main__message {
+  display: inline-block;
+  width: 0;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 2px solid pink;
+
+  font-size: clamp(18px, 4vw, 28px);
+  line-height: 1.4;
+  max-width: 100%;
+
+  animation:
+    typing 2.5s steps(40) forwards,
+    blink 0.8s step-end infinite;
+}
+
+@keyframes typing {
+  from {
+    width: 0;
+  }
+  to {
+    width: 100%;
+  }
+}
+
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+.compliment__text {
+  opacity: 1;
+  transition: opacity 0.5s ease-in-out;
+}
+.fade-out {
+  opacity: 0;
+}
+.compliment__btn {
+  width: 100px;
+}
+.buttons__flowers {
+  padding: 10px 20px;
+  border-radius: 8px;
+  background-color: #e91e63;
+  color: white;
+  font-family: sans-serif;
+  transition:
+    background-color 0.3s ease,
+    transform 0.2s ease;
+
+  animation: pulse 2s infinite; /* додана пульсація */
+}
+.buttons__flowers:hover {
+  background-color: #e91e63;
+  transform: scale(1.08); /* трохи сильніше при наведенні */
+}
+.phrases .compliment__text {
+  min-height: 60px; /* або більше, під довгі фрази */
+}
+
+.phrase {
+  opacity: 0;
+  transform: translateY(10px);
+  transition:
+    opacity 0.4s ease,
+    transform 0.4s ease;
+}
+
+.phrase.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+    box-shadow: 0 0 0 #e91e63;
+  }
+  50% {
+    transform: scale(1.05);
+    box-shadow: 0 0 10px #e91e63;
+  }
+  100% {
+    transform: scale(1);
+    box-shadow: 0 0 0 #e91e63;
+  }
+}
+
+/* Адаптив */
+
+/* планшет */
+@media (max-width: 768px) {
+  .main {
+    padding: 20px;
+    gap: 25px;
+  }
+
+  .main__message {
+    font-size: 22px;
+    text-align: center;
+  }
+
+  .compliment {
+    max-width: 100%;
+  }
+
+  .buttons {
+    gap: 20px;
+  }
+
+  .buttons__flowers,
+  .buttons__advice {
+    padding: 12px 18px;
+    font-size: 15px;
+  }
+
+  .heart {
+    font-size: 18px;
+  }
+}
+
+/* телефони */
+@media (max-width: 480px) {
+  .main {
+    gap: 20px;
+    padding: 15px;
+  }
+
+  .main__message {
+    font-size: 18px;
+    white-space: normal; /* щоб текст переносився */
+    border-right: none; /* курсор не потрібен на мобільному */
+    animation: none; /* без typing-анімації — менше лагів */
+    width: 100%;
+  }
+
+  .compliment {
+    max-width: 100%;
+  }
+
+  .compliment__text {
+    font-size: 16px;
+    min-height: 80px;
+    text-align: center;
+  }
+
+  .compliment__btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 16px;
+  }
+
+  .buttons {
+    flex-direction: column;
+    gap: 25px;
+  }
+
+  .buttons__flowers,
+  .buttons__advice {
+    width: 100%;
+    text-align: center;
+  }
+
+  .heart {
+    font-size: 16px; /* менші сердечка */
+  }
+}
+.buttons {
+  gap: 14px;
+}
+
+.main__message {
+  border-right: none;
+  animation: none;
+}
+.compliment__text,
+.phrase {
+  font-size: clamp(16px, 3.5vw, 20px);
+  line-height: 1.6;
+  text-align: center;
+}
+.compliment__btn,
+.buttons__flowers,
+.buttons__advice {
+  font-size: clamp(14px, 3.5vw, 16px);
+  padding: clamp(10px, 3vw, 14px) clamp(16px, 4vw, 22px);
+  border-radius: 10px;
+}
